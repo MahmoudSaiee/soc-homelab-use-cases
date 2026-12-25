@@ -2,7 +2,7 @@
 
 # TryHackMe rooms
 
-**8 of 8 complete.** Each room supported one of my projects. I do not share answers here.
+**10 of 10 complete.** Each room supported one of my projects. I do not share answers here.
 
 ## SOC basics
 
@@ -13,6 +13,14 @@
 ![Security Analyst Intro, completed](images/2-security-analyst-intro.png)
 
 **Security Analyst Intro:** a day in the life of a security analyst.
+
+![Introduction to SIEM, completed](images/9-introduction-to-siem.png)
+
+**Introduction to SIEM:** the basics of a SIEM and what it can do.
+
+![Exploring Wazuh, completed](images/10-exploring-wazuh.png)
+
+**Exploring Wazuh:** a free, all-in-one security tool.
 
 Used in [project 1, alert triage](../projects/01-alert-triage/README.md).
 

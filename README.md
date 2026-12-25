@@ -1,4 +1,4 @@
-![SOC Homelab: 4 projects, 8 TryHackMe rooms, 13 tools](assets/banner.svg)
+![SOC Homelab: 4 projects, 10 TryHackMe rooms, 13 tools](assets/banner.svg)
 
 I built a small security operations center (SOC) on my laptop to practise the daily work of a SOC analyst: checking alerts, following suspicious traffic and writing detection rules.
 
@@ -41,11 +41,11 @@ New here? Start with [project 4](projects/04-detection-engineering).
 
 ## TryHackMe
 
-All 8 rooms are complete. [See the proof and what I took from each one](tryhackme).
+All 10 rooms are complete. [See the proof and what I took from each one](tryhackme).
 
 | Topic | Rooms | Used in |
 |---|---|---|
-| SOC basics | SOC Fundamentals, Security Analyst Intro | [Project 1](projects/01-alert-triage) |
+| SOC basics | SOC Fundamentals, Security Analyst Intro, Introduction to SIEM, Exploring Wazuh | [Project 1](projects/01-alert-triage) |
 | Threats | Cyber Kill Chain, Understanding Vulnerability Databases | [Project 2](projects/02-malware-traffic) |
 | Networking | Introductory Networking, Networking Concepts | [Project 3](projects/03-network-baseline) |
 | Detection | Introduction To Honeypots, Intrusion Detection | [Project 4](projects/04-detection-engineering) |

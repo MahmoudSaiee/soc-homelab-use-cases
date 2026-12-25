@@ -8,7 +8,7 @@
 |---|---|
 | **Date** | December 2026 |
 | **Tools** | Wazuh, Sysmon, Zeek |
-| **TryHackMe** | SOC Fundamentals, Security Analyst Intro |
+| **TryHackMe** | SOC Fundamentals, Security Analyst Intro, Introduction to SIEM, Exploring Wazuh |
 
 ## What I did
 
