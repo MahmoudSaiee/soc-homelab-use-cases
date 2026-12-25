@@ -1,86 +1,74 @@
-![Four security use cases from my homelab](images/overview.svg)
+![SOC Homelab: 4 projects, 8 TryHackMe rooms, 13 tools](assets/banner.svg)
 
-# My SOC Homelab
+I built a small security operations center (SOC) on my laptop to practise the daily work of a SOC analyst: checking alerts, following suspicious traffic and writing detection rules.
 
-A SOC is the team that watches a company's computers for attacks. I built a small one on my laptop and used it to practise four everyday jobs of a SOC analyst.
+**Go to:** [Projects](#projects) · [TryHackMe](#tryhackme) · [The lab](#the-lab) · [Skills and tools](#skills-and-tools)
 
-## 1. Is this alert real?
+## Projects
 
-**Problem:** security tools raise many alerts, and most are harmless.
+<table>
+<tr>
+<td width="50%" valign="top">
+<h3><a href="projects/01-alert-triage">1. Alert triage</a></h3>
+<b>Question:</b> which alerts are real?<br><br>
+<b>Did:</b> built a Wazuh SIEM and investigated 4 Windows alerts.<br><br>
+<b>Result:</b> 2 closed, 1 monitored, 1 escalated.
+</td>
+<td width="50%" valign="top">
+<h3><a href="projects/02-malware-traffic">2. Malware traffic</a></h3>
+<b>Question:</b> is data being stolen?<br><br>
+<b>Did:</b> analysed the network traffic of 2 real infections.<br><br>
+<b>Result:</b> found a 547 KB upload and a live control channel.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<h3><a href="projects/03-network-baseline">3. Network baseline</a></h3>
+<b>Question:</b> what looks unusual?<br><br>
+<b>Did:</b> compared normal and suspicious traffic with two tools.<br><br>
+<b>Result:</b> 2 connections against 124, and 4 rejected attempts I had missed.
+</td>
+<td width="50%" valign="top">
+<h3><a href="projects/04-detection-engineering">4. Detection engineering</a></h3>
+<b>Question:</b> can two clues become one alert?<br><br>
+<b>Did:</b> deployed Security Onion and wrote a correlation rule.<br><br>
+<b>Result:</b> fixed a rule that ran but never fired. It then raised 3 alerts.
+</td>
+</tr>
+</table>
 
-**What I did:** I checked four alerts on a Windows computer. For each one I asked which program ran, who started it, and what else happened at that time.
+New here? Start with [project 4](projects/04-detection-engineering).
 
-**Result:** two were harmless, one needed watching, and one was escalated because I could not confirm what caused it.
+## TryHackMe
 
-![Wazuh showing the escalated alert](images/1-escalated-alert.png)
+All 8 rooms are complete. [See the proof and what I took from each one](tryhackme).
 
-*The escalated alert: PowerShell created a script file in a temporary folder.*
+| Topic | Rooms | Used in |
+|---|---|---|
+| SOC basics | SOC Fundamentals, Security Analyst Intro | [Project 1](projects/01-alert-triage) |
+| Threats | Cyber Kill Chain, Understanding Vulnerability Databases | [Project 2](projects/02-malware-traffic) |
+| Networking | Introductory Networking, Networking Concepts | [Project 3](projects/03-network-baseline) |
+| Detection | Introduction To Honeypots, Intrusion Detection | [Project 4](projects/04-detection-engineering) |
 
-**Lesson:** if you are not sure, do not guess. Escalate and say what you do not know.
+## The lab
 
-*Tools: Wazuh, Sysmon, Zeek*
+![Lab diagram: two endpoints send logs to Security Onion, and an analyst reviews them in Kibana](assets/lab.png)
 
-## 2. Is data being stolen?
+Everything runs in VMware on one laptop with 16 GB of RAM. This is the setup for project 4. Project 1 used Wazuh as the SIEM.
 
-**Problem:** some malware quietly sends files and passwords to an attacker.
+## Skills and tools
 
-**What I did:** I studied recorded network traffic from two real infections, without opening any malware.
+| Skill | Tools |
+|---|---|
+| SIEM and alert triage | Wazuh, Security Onion, Kibana |
+| Endpoint monitoring | Sysmon, Elastic Agent |
+| Network analysis | Wireshark, Zeek, Suricata |
+| Threat intelligence | MISP, VirusTotal, MITRE ATT&CK Navigator |
+| Safe attack simulation | nmap, Metasploit (one version scan, no exploits) |
 
-**Result:** one infected computer sent about 547 KB to an unknown server in a single upload. The other downloaded a 35 MB file, then sent data to an address with "credentials" in its name.
+## Good to know
 
-![Wireshark showing 13 uploads to one server](images/2-uploads-to-unknown-server.png)
-
-*The first infected computer sent 13 requests to the same unknown server.*
-
-**Lesson:** you can learn a lot from where data goes and how much is sent, even without reading it.
-
-*Tools: Wireshark, MISP, VirusTotal*
-
-## 3. What looks unusual?
-
-**Problem:** you cannot spot strange traffic if you do not know what normal looks like.
-
-**What I did:** I compared a small normal recording with a suspicious one.
-
-**Result:** the normal one had 2 connections and the suspicious one had 124. A second tool also found 4 refused connections that I had missed.
-
-![Zeek output listing connection states](images/3-connection-states.png)
-
-*REJ means refused. The highlighted 547,032 bytes is the large upload from use case 2.*
-
-**Lesson:** check your conclusion with a second tool.
-
-*Tools: Zeek, Wireshark*
-
-## 4. Do two clues belong together?
-
-**Problem:** one small clue means little. Two related clues on the same computer mean more.
-
-**What I did:** I ran two harmless commands that attackers also use: one shows account permissions, the other lists saved logins. Then I wrote a rule that raises one alert when both happen within 10 minutes.
-
-**Result:** at first the rule ran without errors but found nothing, because it was reading the wrong field. After I fixed it, it raised 3 alerts.
-
-![Kibana showing 3 high-severity correlated alerts](images/4-combined-alerts.png)
-
-*The fixed rule raised 3 high-severity alerts.*
-
-**Lesson:** "no errors" does not mean "it works". Always test a rule with something it should catch.
-
-<details>
-<summary>See the rule</summary>
-
-```eql
-sequence by event_data.host.name with maxspan=10m
-  [any where rule.name == "Security Privileges Enumeration Via Whoami.EXE"]
-  [any where rule.name == "Potential Reconnaissance For Cached Credentials Via Cmdkey.EXE"]
-```
-
-</details>
-
-*Tools: Security Onion, Sigma, Kibana*
-
----
-
-All tests were harmless and ran on my own machines. The malware recordings are public samples from [malware-traffic-analysis.net](https://www.malware-traffic-analysis.net/), and no malware is stored here. I ran the lab work myself and used an AI assistant for guidance and writing.
-
-**Mahmoud Mohamed El Said**, junior SOC analyst
+- Every test ran on my own machines and was harmless.
+- The malware recordings are public samples from [malware-traffic-analysis.net](https://www.malware-traffic-analysis.net/). No malware or recordings are stored here.
+- Do not visit the suspicious addresses shown in this repository.
+- I did the lab work myself, with an AI assistant for guidance, query suggestions and writing.
