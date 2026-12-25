@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-label="Four security use cases from my homelab" font-family="Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="1200" height="760" rx="24" fill="#0f172a"/>
+<text x="60" y="92" font-size="46" font-weight="700" fill="#fff">My SOC Homelab</text>
+<text x="60" y="136" font-size="24" fill="#cbd5e1">Four small security investigations, explained simply</text>
+<rect x="60" y="180" width="530" height="240" rx="16" fill="#fff"/>
+<circle cx="106" cy="230" r="24" fill="#2563eb"/><text x="106" y="239" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="146" y="239" font-size="25" font-weight="700" fill="#0f172a">Is this alert real?</text>
+<text x="86" y="298" font-size="20.5" fill="#334155">I checked 4 Windows alerts.</text>
+<text x="86" y="350" font-size="17" fill="#64748b">Result</text>
+<text x="86" y="386" font-size="26" font-weight="700" fill="#2563eb">3 not escalated, 1 escalated</text>
+<rect x="610" y="180" width="530" height="240" rx="16" fill="#fff"/>
+<circle cx="656" cy="230" r="24" fill="#dc2626"/><text x="656" y="239" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="696" y="239" font-size="25" font-weight="700" fill="#0f172a">Is data being stolen?</text>
+<text x="636" y="298" font-size="20.5" fill="#334155">I read the network traffic of a malware infection.</text>
+<text x="636" y="350" font-size="17" fill="#64748b">Result</text>
+<text x="636" y="386" font-size="26" font-weight="700" fill="#dc2626">547 KB sent out in one upload</text>
+<rect x="60" y="450" width="530" height="240" rx="16" fill="#fff"/>
+<circle cx="106" cy="500" r="24" fill="#d97706"/><text x="106" y="509" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="146" y="509" font-size="25" font-weight="700" fill="#0f172a">What looks unusual?</text>
+<text x="86" y="568" font-size="20.5" fill="#334155">I compared normal traffic with suspicious traffic.</text>
+<text x="86" y="620" font-size="17" fill="#64748b">Result</text>
+<text x="86" y="656" font-size="26" font-weight="700" fill="#d97706">2 connections vs 124</text>
+<rect x="610" y="450" width="530" height="240" rx="16" fill="#fff"/>
+<circle cx="656" cy="500" r="24" fill="#059669"/><text x="656" y="509" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="696" y="509" font-size="25" font-weight="700" fill="#0f172a">Do two clues belong together?</text>
+<text x="636" y="568" font-size="20.5" fill="#334155">I linked two warning signs on one computer.</text>
+<text x="636" y="620" font-size="17" fill="#64748b">Result</text>
+<text x="636" y="656" font-size="26" font-weight="700" fill="#059669">3 combined alerts raised</text>
+</svg>
